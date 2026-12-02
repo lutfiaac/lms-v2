@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LMSKU | Edukasi Keuangan</title>
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body>
+    <header>
+      <a href="#/Dashboard" class="brand" aria-label="Dashboard"
+        ><img src="assets/original/gambar_dc22b11e1a537c3e.png" alt="LMS Edukasi Keuangan" /></a
+      ><span class="date"
+        >SELASA, 20 OKTOBER 2026
+        <img
+          class="ui-icon original-icon"
+          src="assets/original/gambar_6e4432914d590ad8.svg"
+          alt=""
+          aria-hidden="true"
+      /></span>
+      <div class="header-right">
+        <span class="last"
+          ><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="currentColor" />
+            <path d="M12 6v6l4 2" stroke="#054f98" /></svg
+          >Last Login : 2026-10-20 18:35:17</span
+        ><button
+          class="bell"
+          aria-label="Notifikasi"
+          data-pop="notice"
+          aria-expanded="false"
+          aria-controls="header-pop"
+        >
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2a1.5 1.5 0 0 0-1.5 1.5v.3A6 6 0 0 0 6 10v4l-2 3.5A1 1 0 0 0 5 19h14a1 1 0 0 0 1-1.5L18 14v-4a6 6 0 0 0-4.5-6.2v-.3A1.5 1.5 0 0 0 12 2ZM10 20a2 2 0 0 0 4 0Z"
+              fill="currentColor"
+              stroke="none"
+            /></svg
+          ><b>2</b><span class="dropdown-caret" aria-hidden="true"></span></button
+        ><button
+          class="user"
+          aria-label="Menu profil"
+          data-pop="profile"
+          aria-expanded="false"
+          aria-controls="header-pop"
+        >
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7" r="4" fill="currentColor" stroke="none" />
+            <rect
+              x="5"
+              y="14"
+              width="14"
+              height="7"
+              rx="3.5"
+              fill="currentColor"
+              stroke="none"
+            /></svg
+          ><i></i><span class="dropdown-caret" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div id="header-pop" role="region" hidden></div>
+    </header>
+    <aside class="rail"><a href="#/Dashboard" aria-label="Dashboard" title="Dashboard">⌂</a></aside>
+    <main id="app"></main>
+    <button class="forum" id="forum">
+      <span
+        ><img
+          class="ui-icon original-icon"
+          src="assets/original/gambar_a26abec564d41944.svg"
+          alt=""
+          aria-hidden="true"
+      /></span>
+      <div><strong>Forum Diskusi</strong><small>Anda Aktif</small></div>
+    </button>
+    <div id="toast" role="status"></div>
+    <script src="course-content.js?v=1"></script>
+    <script src="learning.js?v=5"></script>
+    <script src="app.js?v=23"></script>
+    <script src="learning-ui.js?v=11"></script>
+  </body>
+</html>
