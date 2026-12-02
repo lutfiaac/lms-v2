@@ -2,10 +2,26 @@
 window.LMSLearning = (() => {
   const courses = window.LMSCourseContent;
   const params = new URLSearchParams(location.search);
-  const task = ['T1', 'T2', 'T3'].includes(params.get('task')) ? params.get('task') : 'practice';
-  const session = params.get('session') || 'default';
-  const prefix = `lmsku:existing:${encodeURIComponent(session)}:${task}`;
+  const taskNumber = ['1', '2', '3'].includes(params.get('task')) ? params.get('task') : null;
+  let run = params.get('run') || (taskNumber ? params.get('session') : null);
+  if (taskNumber && !run) {
+    const runKey = `lmsku:existing:run:${taskNumber}`;
+    run = sessionStorage.getItem(runKey);
+    if (!run) {
+      run = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      sessionStorage.setItem(runKey, run);
+    }
+  }
+  const session = taskNumber ? run : 'default';
+  const task = taskNumber ? `T${taskNumber}` : 'practice';
+  // Preserve the established normal-mode key; test runs use an isolated namespace.
+  const prefix = taskNumber
+    ? `lmsku:existing:test:${taskNumber}:${encodeURIComponent(run)}`
+    : 'lmsku:existing:default:practice';
   const storageKey = (id) => (id === 'pasar-modal-basic' ? `${prefix}:v1` : `${prefix}:${id}:v1`);
+  if (taskNumber && location.hash !== '#/Dashboard') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#/Dashboard`);
+  }
   function courseFromHash() {
     const hash = location.hash,
       q = new URLSearchParams(hash.split('?')[1] || '');
@@ -14,7 +30,7 @@ window.LMSLearning = (() => {
     return `${topic}-${q.get('level') === 'intermediate' ? 'intermediate' : 'basic'}`;
   }
   let activeId = courseFromHash();
-  if (params.get('reset') === '1') {
+  if (taskNumber && params.get('reset') === '1') {
     localStorage.removeItem(storageKey(activeId));
     params.delete('reset');
     history.replaceState(null, '', `${location.pathname}?${params}${location.hash}`);
@@ -123,6 +139,8 @@ window.LMSLearning = (() => {
   return {
     courses,
     task,
+    taskNumber,
+    run,
     session,
     selectFromHash() {
       activeId = courseFromHash();

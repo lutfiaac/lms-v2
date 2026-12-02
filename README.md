@@ -27,19 +27,10 @@ Setiap paket berisi Video ILM → Pre Test → Materi 1–9 → Post Test. Video
 
 Progres setiap paket terpisah dan tetap tersedia setelah refresh. Dua sertifikat Syariah lama merupakan riwayat profil; sertifikat Pasar Modal ditambahkan setelah paket terkait selesai. Klik sertifikat membuka PDF pada tab baru.
 
-## Persiapan tugas penelitian
+## Kondisi awal pengujian
 
-Gunakan sesi anonim baru untuk setiap peserta. Parameter task/session/reset berada sebelum hash:
+Mode normal memakai progres yang sudah tersimpan. Tautan `/?task=1`, `/?task=2`, dan `/?task=3` membuka Dasbor dengan kondisi Pasar Modal (Basic) masing-masing 0/12, 5/12, dan 12/12 aktivitas selesai. Kondisi T3 menyediakan sertifikat PDF Pasar Modal Basic melalui navigasi sertifikat yang sudah ada.
 
-- T1: http://localhost:8000/?task=T1&session=p001#/Dashboard
-- T2: http://localhost:8000/?task=T2&session=p001#/Dashboard
-- T3: http://localhost:8000/?task=T3&session=p001#/Dashboard
-
-T1 dimulai kosong. T2 dimulai dengan Video, Pre Test, dan Materi 1–3 Pasar Modal Basic selesai. T3 dimulai dengan seluruh paket Pasar Modal Basic selesai. Paket lain tetap memiliki progres terpisah.
-
-Untuk mengulang kondisi awal tugas, tambahkan &reset=1 sebelum hash. Reset hanya berlaku bagi paket, sesi, dan tugas yang dipilih; navigasi dan refresh biasa tidak menghapus progres.
-
-Contoh reset paket Syariah Basic:
-http://localhost:8000/?session=p001&reset=1#/Activity/show/27?course=syariah-basic
+Data mode normal dan data pengujian disimpan pada ruang terpisah. Setiap tab mendapat identitas percobaan sementara yang bertahan saat reload. Untuk mengikat percobaan ke ID tertentu, tambahkan `&run=abc123`; ID run yang sama mempertahankan progres dan ID berbeda memulai kondisi baru. Contoh: `/?task=2&run=p001-t2`. Parameter task tidak menambah kontrol atau pintasan pada antarmuka.
 
 Laporan QA, skrip pengujian, dan folder kerja sementara telah dihapus. Aplikasi tidak bergantung pada berkas tersebut.
