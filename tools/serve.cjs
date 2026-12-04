@@ -43,4 +43,6 @@ http
       res.end(data);
     });
   })
-  .listen(8000, '127.0.0.1', () => console.log('http://localhost:8000'));
+  .listen(Number(process.env.PORT ?? 8000), '127.0.0.1', function () {
+    console.log(`http://localhost:${this.address().port}`);
+  });

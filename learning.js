@@ -2,9 +2,12 @@
 window.LMSLearning = (() => {
   const courses = window.LMSCourseContent;
   const params = new URLSearchParams(location.search);
-  const taskNumber = ['1', '2', '3'].includes(params.get('task')) ? params.get('task') : null;
-  let run = params.get('run') || (taskNumber ? params.get('session') : null);
-  if (taskNumber && !run) {
+  const study = window.LMSStudy;
+  const studyScope = study?.scope;
+  const previewTask = !study && ['1', '2', '3'].includes(params.get('task')) ? params.get('task') : null;
+  const taskNumber = studyScope ? String(studyScope.task) : previewTask;
+  let run = study ? studyScope?.id : params.get('run') || (previewTask ? params.get('session') : null);
+  if (previewTask && !run) {
     const runKey = `lmsku:existing:run:${taskNumber}`;
     run = sessionStorage.getItem(runKey);
     if (!run) {
@@ -15,11 +18,14 @@ window.LMSLearning = (() => {
   const session = taskNumber ? run : 'default';
   const task = taskNumber ? `T${taskNumber}` : 'practice';
   // Preserve the established normal-mode key; test runs use an isolated namespace.
-  const prefix = taskNumber
-    ? `lmsku:existing:test:${taskNumber}:${encodeURIComponent(run)}`
-    : 'lmsku:existing:default:practice';
+  const prefix = study
+    ? `lmsku:existing:study:${studyScope?.id ?? 'setup'}`
+    : previewTask
+      ? `lmsku:existing:test:${taskNumber}:${encodeURIComponent(run)}`
+      : 'lmsku:existing:default:practice';
+  const readProgress = !study || (studyScope && !study.storageUnavailable);
   const storageKey = (id) => (id === 'pasar-modal-basic' ? `${prefix}:v1` : `${prefix}:${id}:v1`);
-  if (taskNumber && location.hash !== '#/Dashboard') {
+  if (previewTask && location.hash !== '#/Dashboard') {
     history.replaceState(null, '', `${location.pathname}${location.search}#/Dashboard`);
   }
   function courseFromHash() {
@@ -30,7 +36,7 @@ window.LMSLearning = (() => {
     return `${topic}-${q.get('level') === 'intermediate' ? 'intermediate' : 'basic'}`;
   }
   let activeId = courseFromHash();
-  if (taskNumber && params.get('reset') === '1') {
+  if (previewTask && params.get('reset') === '1') {
     localStorage.removeItem(storageKey(activeId));
     params.delete('reset');
     history.replaceState(null, '', `${location.pathname}?${params}${location.hash}`);
@@ -43,7 +49,7 @@ window.LMSLearning = (() => {
       key = storageKey(id);
     let state;
     try {
-      state = JSON.parse(localStorage.getItem(key));
+      if (readProgress) state = JSON.parse(localStorage.getItem(key));
     } catch {}
     if (
       !state ||
@@ -71,7 +77,8 @@ window.LMSLearning = (() => {
     if (!ids.includes(state.lastActivity)) state.lastActivity = null;
     state.results = state.results || {};
     state.moduleCompleted = state.certificateAvailable = state.completed.length === ids.length;
-    localStorage.setItem(key, JSON.stringify(state));
+    // Study seeds are reconstructed until the participant first saves progress.
+    if (!study) localStorage.setItem(key, JSON.stringify(state));
     function commit(next) {
       localStorage.setItem(key, JSON.stringify(next));
       state = next;
@@ -121,6 +128,7 @@ window.LMSLearning = (() => {
       next.lastActivity = activity;
       next.moduleCompleted = next.certificateAvailable = next.completed.length === ids.length;
       commit(next);
+      if (id === 'pasar-modal-basic' && study?.tracking) study.onProgress();
     }
     const api = {
       course,

@@ -61,7 +61,7 @@ function detail() {
     return `<section class="panel detail"><h1>Aktivitas tidak ditemukan</h1>${back(routes.module)}</section>`;
   const title = activityTitle(id),
     locked = learning.status(id) === 'Locked';
-  if (!locked) learning.start(id);
+  if (!locked && canLearn()) learning.start(id);
   const actualDone = learning.status(id) === 'Completed';
   if (!displayedActivity || displayedActivity.hash !== location.hash)
     displayedActivity = { hash: location.hash, done: actualDone };
@@ -113,6 +113,7 @@ function certificateCards(query = '') {
   );
 }
 function learningAction(action) {
+  if (!canLearn()) return false;
   try {
     action();
   } catch (error) {
@@ -120,6 +121,9 @@ function learningAction(action) {
     return false;
   }
   return true;
+}
+function canLearn() {
+  return !window.LMSStudy || window.LMSStudy.tracking;
 }
 function observeManualReadingScroll(reading, id) {
   const page = document.querySelector('.detail'),
@@ -290,7 +294,7 @@ function observeManualReadingScroll(reading, id) {
 function initLearningPage() {
   const id = currentActivity();
   const reading = document.querySelector('#lesson-reading');
-  if (reading && learning.status(id) !== 'Completed')
+  if (reading && canLearn() && learning.status(id) !== 'Completed')
     learningPageCleanup = observeManualReadingScroll(reading, id);
   document.querySelector('#retry-quiz')?.addEventListener('click', () => {
     retryQuizHash = location.hash;
@@ -345,6 +349,6 @@ function render() {
   initLearningPage();
 }
 window.addEventListener('storage', (event) => {
-  if (learning.isStorageKey(event.key)) location.reload();
+  if (!window.LMSStudy && learning.isStorageKey(event.key)) location.reload();
 });
 render();
