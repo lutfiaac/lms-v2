@@ -1,0 +1,121 @@
+.study-dialog, .study-controls {
+  --study-border: #cbd2dd;
+  --study-surface: #fff;
+  --study-text: #222;
+  --study-primary: #054f98;
+  --study-focus: #054f98;
+  --study-danger: #a32323;
+  --study-font: Poppins, Arial, sans-serif;
+  --study-radius: .375rem;
+}
+
+.study-dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--study-border);
+  border-radius: .625rem;
+  background: var(--study-surface);
+  color: var(--study-text);
+  font-family: var(--study-font);
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+
+.study-dialog::backdrop {
+  background: rgb(10 26 44 / 52%);
+}
+
+.study-dialog h2 {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+}
+
+.study-dialog p {
+  margin: 0 0 .8rem;
+}
+
+.study-dialog form, .study-dialog label {
+  display: grid;
+  gap: .4rem;
+}
+
+.study-dialog form {
+  gap: .85rem;
+}
+
+.study-dialog input, .study-dialog select {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: .4rem .6rem;
+  border: 1px solid var(--study-border);
+  border-radius: var(--study-radius);
+  color: inherit;
+  font: inherit;
+}
+
+.study-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.study-button {
+  min-height: 2.5rem;
+  padding: .4rem .75rem;
+  border: 1px solid var(--study-border);
+  border-radius: var(--study-radius);
+  background: var(--study-surface);
+  color: var(--study-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.study-primary {
+  border-color: var(--study-primary);
+  background: var(--study-primary);
+  color: var(--study-surface);
+}
+
+.study-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.study-button:focus-visible, .study-dialog input:focus-visible, .study-dialog select:focus-visible {
+  outline: 2px solid var(--study-focus);
+  outline-offset: 2px;
+}
+
+.study-error {
+  color: var(--study-danger);
+}
+
+.study-controls {
+  position: fixed;
+  z-index: 16;
+  inset-inline-start: max(.5rem, env(safe-area-inset-left));
+  inset-block-end: max(.5rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  max-width: min(21rem, calc(100% - 4.75rem));
+  font: .75rem var(--study-font);
+}
+
+.study-controls[hidden], .study-controls [hidden], .study-sync-message:empty {
+  display: none;
+}
+
+.study-controls .study-button {
+  min-height: 2rem;
+}
+
+.study-sync-message {
+  padding: .25rem .5rem;
+  border-radius: var(--study-radius);
+  background: var(--study-surface);
+  color: var(--study-text);
+}

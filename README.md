@@ -33,4 +33,12 @@ Mode normal memakai progres yang sudah tersimpan. Tautan `/?task=1`, `/?task=2`,
 
 Data mode normal dan data pengujian disimpan pada ruang terpisah. Setiap tab mendapat identitas percobaan sementara yang bertahan saat reload. Untuk mengikat percobaan ke ID tertentu, tambahkan `&run=abc123`; ID run yang sama mempertahankan progres dan ID berbeda memulai kondisi baru. Contoh: `/?task=2&run=p001-t2`. Parameter task tidak menambah kontrol atau pintasan pada antarmuka.
 
-Laporan QA, skrip pengujian, dan folder kerja sementara telah dihapus. Aplikasi tidak bergantung pada berkas tersebut.
+## Mode usability testing T1–T3
+
+Buka `https://lmsku-v2.vercel.app/?study=1` dengan undangan yang diterbitkan operator backend untuk varian `existing`. Fragmen undangan menerima `invite` saja atau `invite`, `participantCode`, dan `cohort`. Jika tautan hanya berisi token, peserta mengisi kode dan cohort pada dialog identifikasi. Gunakan undangan terpisah untuk tiap varian dalam studi komparatif.
+
+Tugas dimulai dengan kondisi Pasar Modal Basic 0/12, 5/12, dan 12/12. Progres belajar tersimpan per percobaan. Tab yang sama dapat melanjutkan sesi dan halaman aktivitas setelah reload. Backend menetapkan deadline dan hasil tugas. Pada T3, kartu sertifikat melaporkan bukti setelah PDF Pasar Modal Basic berhasil dibuka di tab baru.
+
+### Verifikasi lokal
+
+Jalankan `node tools/check-study.cjs` dengan Node.js 24, Chrome, dan checkout `../lmsku-testing` yang sudah memiliki dependensi. Jika lokasinya berbeda, atur `CHROME_PATH` atau `STUDY_BACKEND_DIR`. Tes menjalankan handler backend dan migration dalam PGlite dengan peserta `internal` acak, serta membandingkan tangkapan layar terhadap commit awal `a8442d8`. Artefak visual disimpan di `tmp/`.
