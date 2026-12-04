@@ -102,8 +102,13 @@ function availableCourseCertificates() {
 }
 function certificateCards(query = '') {
   const search = query.trim().toLocaleLowerCase('id');
+  const certificates = availableCourseCertificates();
+  if (learning.taskNumber === '3') {
+    const index = certificates.findIndex((course) => course.id === 'pasar-modal-basic');
+    if (index > 0) certificates.unshift(...certificates.splice(index, 1));
+  }
   return (
-    availableCourseCertificates()
+    certificates
       .filter((c) => `${c.topic} ${c.level}`.toLocaleLowerCase('id').includes(search))
       .map(
         (c) =>
