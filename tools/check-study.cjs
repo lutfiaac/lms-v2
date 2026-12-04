@@ -459,6 +459,11 @@ async function run() {
     assert.equal(await evaluate('LMSLearning.getState().completed.length'), 3);
     assert.equal(await evaluate('LMSLearning.getState().results.pretest.attempts'), 2);
     const normalData = await evaluate('localStorage.getItem(LMSLearning.key)');
+    await followLink('.brand');
+    await followLink('.metric-certificates');
+    await until('document.body.dataset.page === "certificates"');
+    assert.equal(await evaluate('document.querySelector("#certificate-results .certificate-card").id'),
+      'open-certificate-syariah-basic');
     await open('/?task=2&session=study-regression&run=study-priority');
     assert.equal(await evaluate('LMSLearning.run'), 'study-priority');
     await marketBasic();
@@ -469,6 +474,9 @@ async function run() {
     await open('/?task=3&session=study-regression');
     assert.equal(await evaluate('LMSLearning.run'), 'study-regression');
     await click('.metric-certificates');
+    await until('!!document.querySelector("#open-certificate")');
+    assert.equal(await evaluate('document.querySelector("#certificate-results .certificate-card").id'),
+      'open-certificate');
     await click('#open-certificate');
     await send('Page.bringToFront');
     await until('document.body.dataset.page === "certificates"');
@@ -598,6 +606,8 @@ async function run() {
     await startTask();
     await click('.metric-certificates');
     await until('!!document.querySelector("#open-certificate")');
+    assert.equal(await evaluate('document.querySelector("#certificate-results .certificate-card").id'),
+      'open-certificate');
     assert.equal((await storedAttempts(fixtures.success))[2].event_count, 0);
     await click('#open-certificate-syariah-basic');
     await send('Page.bringToFront');
